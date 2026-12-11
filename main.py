@@ -5,6 +5,7 @@ class BooksCollector:
         self.genre = ['Фантастика', 'Ужасы', 'Детективы', 'Мультфильмы', 'Комедии']
         self.genre_age_rating = ['Ужасы', 'Детективы']
 
+HEAD
     def add_new_book(self, name):
         if not self.books_genre.get(name) and 0 < len(name) < 41:
             self.books_genre[name] = ''
@@ -35,3 +36,9 @@ class BooksCollector:
 
     def get_list_of_favorites_books(self):
         return self.favorites
+
+    # Не забудь добавить остальные методы, которые используются в тестах:
+    # add_new_book, set_book_genre, get_book_genre, get_books_with_specific_genre,
+    # get_books_genre, get_books_for_children, add_book_in_favorites,
+    # delete_book_from_favorites, get_list_of_favorites_books
+ 72cf346 (Добавлен файл main.py с реализацией BooksCollector)
