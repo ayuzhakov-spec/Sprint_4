@@ -49,6 +49,47 @@ class TestGetBooksWithSpecificGenre:
         assert collector.get_books_with_specific_genre('Фантастика') == ['Книга 1']
 
 
+class TestGetBooksGenre:
+    def test_get_books_genre_returns_empty_dict_initially(self, collector):
+        # Проверяем, что при создании коллектора словарь пуст
+        assert collector.get_books_genre() == {}
+
+    def test_get_books_genre_returns_correct_dict(self, collector):
+        # Добавляем книгу и устанавливаем жанр
+        collector.add_new_book('Гарри Поттер')
+        collector.set_book_genre('Гарри Поттер', 'Фантастика')
+        
+        # Ожидаемый результат — словарь с одной парой ключ-значение
+        expected_dict = {'Гарри Поттер': 'Фантастика'}
+        
+        # Проверяем, что метод возвращает именно то, что мы ожидаем
+        assert collector.get_books_genre() == expected_dict
+
+    def test_get_books_genre_returns_dict_with_empty_genre(self, collector):
+        # Проверяем, что если книгу добавили, но жанр не указали, 
+        # в словаре она все равно есть, но со значением пустой строки
+        collector.add_new_book('Книга без жанра')
+        expected_dict = {'Книга без жанра': ''}
+        assert collector.get_books_genre() == expected_dict
+
+class TestGetListOfFavoritesBooks:
+    def test_get_list_of_favorites_books_returns_empty_list_initially(self, collector):
+        # Проверяем, что изначально список избранного пуст
+        assert collector.get_list_of_favorites_books() == []
+
+    def test_get_list_of_favorites_books_returns_correct_list(self, collector):
+        # Добавляем две книги и обе кладем в избранное
+        collector.add_new_book('Книга 1')
+        collector.add_new_book('Книга 2')
+        collector.add_book_in_favorites('Книга 1')
+        collector.add_book_in_favorites('Книга 2')
+        
+        # Ожидаем список из этих двух книг
+        expected_list = ['Книга 1', 'Книга 2']
+        
+        # Проверяем, что метод возвращает список (тип list) и он совпадает с ожидаемым
+        assert collector.get_list_of_favorites_books() == expected_list
+
 # --- ТЕСТЫ ДЛЯ get_books_for_children ---
 class TestGetBooksForChildren:
     def test_get_books_for_children_filters_age_restricted(self, collector):
